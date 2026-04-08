@@ -1,0 +1,89 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oracleg: <http://example.org/oracle/graph#> .
+
+oracleg:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:Section ;
+    sh:property [
+        sh:path oracleg:sectionName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path oracleg:hasUseCase ;
+        sh:minCount 1 ;
+        sh:class oracleg:UseCase ;
+    ] .
+
+oracleg:UseCaseShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:UseCase ;
+    sh:property [
+        sh:path oracleg:useCaseName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path oracleg:hasProblem ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class oracleg:Problem ;
+    ] ;
+    sh:property [
+        sh:path oracleg:hasGraphSolution ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class oracleg:GraphSolution ;
+    ] .
+
+oracleg:ProblemShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:Problem ;
+    sh:property [
+        sh:path oracleg:problemDesc ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+oracleg:GraphSolutionShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:GraphSolution ;
+    sh:property [
+        sh:path oracleg:solutionDesc ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path oracleg:usesAlgorithm ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path oracleg:usesTechnology ; sh:minCount 1 ] ]
+    ) .
+
+oracleg:AlgorithmShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:Algorithm ;
+    sh:property [
+        sh:path oracleg:algorithmName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+oracleg:RegulationShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:Regulation ;
+    sh:property [
+        sh:path oracleg:regulationName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+oracleg:IndustrySectorShape
+    a sh:NodeShape ;
+    sh:targetClass oracleg:IndustrySector ;
+    sh:property [
+        sh:path oracleg:industryName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .

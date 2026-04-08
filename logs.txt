@@ -1,0 +1,50 @@
+﻿python-api-1  | INFO:     Started server process [1]
+python-api-1  | INFO:     Waiting for application startup.
+python-api-1  | INFO:     Application startup complete.
+python-api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+python-api-1  | INFO:     127.0.0.1:60848 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | 2026-04-05 22:10:44,261  app.graphdb_client         INFO   Uploading Turtle to GraphDB (8337 bytes)
+python-api-1  | INFO:     172.18.0.3:38302 - "POST /oracle/generate-ontology HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:55384 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | 2026-04-05 22:10:58,291  app.oracle_extractor       INFO   Calling OpenAI gpt-4o for Oracle document: oracle-ebook.pdf
+python-api-1  | INFO:     127.0.0.1:49814 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:59148 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | 2026-04-05 22:11:31,401  httpx                      INFO   HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+python-api-1  | INFO:     172.18.0.3:35614 - "POST /oracle/extract HTTP/1.1" 200 OK
+python-api-1  | INFO:     172.18.0.3:42332 - "POST /oracle/build-nquads HTTP/1.1" 422 Unprocessable Entity
+python-api-1  | INFO:     127.0.0.1:35458 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:57272 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:46194 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:52098 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:48110 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:48096 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:54302 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:60296 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:55082 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:59794 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:50580 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:56000 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     172.18.0.3:54694 - "POST /oracle/build-nquads HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:45512 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     172.18.0.3:33438 - "POST /load HTTP/1.1" 422 Unprocessable Entity
+python-api-1  | INFO:     127.0.0.1:48878 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:48780 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:58790 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:54638 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:40848 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:53574 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:42870 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:34998 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:50542 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:41102 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:46172 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:59692 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:58954 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:52512 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:40836 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | 2026-04-05 22:18:27,493  app.graphdb_client         INFO   Uploading N-Quads to GraphDB (43859 bytes)
+python-api-1  | INFO:     172.18.0.3:45286 - "POST /load HTTP/1.1" 200 OK
+python-api-1  | INFO:     172.18.0.3:45298 - "POST /embed HTTP/1.1" 422 Unprocessable Entity
+python-api-1  | INFO:     127.0.0.1:56938 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:47776 - "GET /health HTTP/1.1" 200 OK
+python-api-1  | INFO:     127.0.0.1:35294 - "GET /health HTTP/1.1" 200 OK

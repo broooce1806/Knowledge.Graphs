@@ -1,0 +1,104 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix neo4jcs: <http://example.org/neo4j/casestudy#> .
+
+neo4jcs:CaseStudyShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:CaseStudy ;
+    sh:property [
+        sh:path neo4jcs:documentName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:hasCompany ;
+        sh:minCount 1 ;
+        sh:class neo4jcs:Company ;
+    ] .
+
+neo4jcs:CompanyShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Company ;
+    sh:property [
+        sh:path neo4jcs:companyName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:hasChallenge ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:hasSolution ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:hasResult ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:employeeCount ;
+        sh:datatype xsd:integer ;
+    ] .
+
+neo4jcs:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Person ;
+    sh:property [
+        sh:path neo4jcs:personName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:personRole ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:employedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class neo4jcs:Company ;
+    ] .
+
+neo4jcs:SolutionShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Solution ;
+    sh:property [
+        sh:path neo4jcs:producedResult ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path neo4jcs:usesTechnology ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+    ] .
+
+neo4jcs:MetricShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Metric ;
+    sh:property [
+        sh:path neo4jcs:metricValue ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+neo4jcs:TechnologyShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Technology ;
+    sh:property [
+        sh:path neo4jcs:technologyName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+neo4jcs:IndustryShape
+    a sh:NodeShape ;
+    sh:targetClass neo4jcs:Industry ;
+    sh:property [
+        sh:path neo4jcs:industryName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .

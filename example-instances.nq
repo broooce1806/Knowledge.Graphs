@@ -1,0 +1,36 @@
+# N-Quads: instance data for GraphDB (replace IRIs and literals with real values from n8n).
+# Suggested named graphs: separate provenance per corpus; optional fourth graph for shared links.
+#
+# Import: GraphDB → Import, or POST to repository statements API as application/n-quads.
+
+<https://graphrag.example/resource/doc/case-study-sample> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://graphrag.example/ontology#CaseStudyDocument> <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#driveFileId> "DRIVE_FILE_ID_CS_001" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#title> "Sample Manufacturing Case Study" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#mimeType> "application/pdf" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#sourceFolderLabel> "case-studies" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#caseStudyIndustry> "Manufacturing" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/ontology#hasChunk> <https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://graphrag.example/ontology#TextChunk> <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#chunkOf> <https://graphrag.example/resource/doc/case-study-sample> <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#chunkText> "First section body text..." <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#sequenceIndex> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#chunkingProfile> "case-study-by-section" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#chunkingMethod> "Split on headings / major sections; overlap 0" <https://graphrag.example/graph/case-studies> .
+<https://graphrag.example/resource/chunk/case-study-sample-0> <https://graphrag.example/ontology#sectionHeading> "Business challenge" <https://graphrag.example/graph/case-studies> .
+
+<https://graphrag.example/resource/doc/use-case-sample> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://graphrag.example/ontology#UseCaseDocument> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#driveFileId> "DRIVE_FILE_ID_UC_001" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#title> "Order intake — happy path" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#mimeType> "application/vnd.google-apps.document" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#sourceFolderLabel> "use-cases" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#useCasePrimaryActor> "CSR" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#useCaseGoal> "Create order from validated request" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/ontology#hasChunk> <https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://graphrag.example/ontology#TextChunk> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#chunkOf> <https://graphrag.example/resource/doc/use-case-sample> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#chunkText> "Step 1: User opens intake form..." <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#sequenceIndex> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#chunkingProfile> "use-case-by-step" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#chunkingMethod> "Regex / structure on numbered steps and Preconditions/Postconditions blocks" <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#stepIndex> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <https://graphrag.example/graph/use-cases> .
+<https://graphrag.example/resource/chunk/use-case-sample-0> <https://graphrag.example/ontology#scenarioBlockLabel> "Main success scenario" <https://graphrag.example/graph/use-cases> .

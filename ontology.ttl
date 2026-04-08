@@ -1,0 +1,153 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rag:  <https://graphrag.example/ontology#> .
+
+# Replace https://graphrag.example/ with your stable base IRI in production.
+
+rag:Ontology a owl:Ontology ;
+  rdfs:label "Unified RAG document + chunk model (case studies + use cases)"@en ;
+  dcterms:description "Single ontology: shared Document/TextChunk backbone; CaseStudy and UseCase specializations; chunking strategy recorded per chunk."@en .
+
+# --- Shared backbone ---
+
+rag:Document a rdfs:Class ;
+  rdfs:label "Document"@en ;
+  rdfs:comment "Any ingested file (Drive) with shared metadata."@en .
+
+rag:TextChunk a rdfs:Class ;
+  rdfs:label "Text chunk"@en ;
+  rdfs:comment "Retrieval unit derived from a document; strategy varies by document kind."@en .
+
+rag:CaseStudyDocument a rdfs:Class ;
+  rdfs:subClassOf rag:Document ;
+  rdfs:label "Case study document"@en .
+
+rag:UseCaseDocument a rdfs:Class ;
+  rdfs:subClassOf rag:Document ;
+  rdfs:label "Use case document"@en .
+
+# Drive / file metadata (all documents)
+
+rag:driveFileId a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string ;
+  rdfs:label "Google Drive file id"@en .
+
+rag:mimeType a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string .
+
+rag:title a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string .
+
+rag:createdAt a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:dateTime .
+
+rag:modifiedAt a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:dateTime .
+
+rag:webViewLink a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:anyURI .
+
+rag:sourceFolderId a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Immediate parent folder id in Drive."@en .
+
+rag:sourceFolderLabel a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Human label e.g. case-studies vs use-cases."@en .
+
+rag:ingestionBatch a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Optional run id from n8n for traceability."@en .
+
+# Document ↔ chunk
+
+rag:hasChunk a rdf:Property ;
+  rdfs:domain rag:Document ;
+  rdfs:range rag:TextChunk ;
+  rdfs:label "has chunk"@en .
+
+rag:chunkOf a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range rag:Document ;
+  owl:inverseOf rag:hasChunk .
+
+rag:chunkText a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:string .
+
+rag:sequenceIndex a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:integer .
+
+rag:charStart a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:integer .
+
+rag:charEnd a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:integer .
+
+rag:chunkingProfile a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Machine-readable profile id from n8n, e.g. case-study-by-section, use-case-by-step."@en .
+
+rag:chunkingMethod a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Short human description for documentation."@en .
+
+# --- Case study–oriented chunk metadata (optional per chunk) ---
+
+rag:sectionHeading a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:string ;
+  rdfs:comment "When profile uses section-aware chunking."@en .
+
+rag:caseStudyIndustry a rdf:Property ;
+  rdfs:domain rag:CaseStudyDocument ;
+  rdfs:range xsd:string .
+
+rag:caseStudyCustomer a rdf:Property ;
+  rdfs:domain rag:CaseStudyDocument ;
+  rdfs:range xsd:string .
+
+rag:caseStudyOutcome a rdf:Property ;
+  rdfs:domain rag:CaseStudyDocument ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Short outcome / KPI summary if extracted."@en .
+
+# --- Use case–oriented chunk metadata ---
+
+rag:stepIndex a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:integer ;
+  rdfs:comment "When profile chunks by numbered scenario steps."@en .
+
+rag:scenarioBlockLabel a rdf:Property ;
+  rdfs:domain rag:TextChunk ;
+  rdfs:range xsd:string .
+
+rag:useCasePrimaryActor a rdf:Property ;
+  rdfs:domain rag:UseCaseDocument ;
+  rdfs:range xsd:string .
+
+rag:useCaseGoal a rdf:Property ;
+  rdfs:domain rag:UseCaseDocument ;
+  rdfs:range xsd:string .
+
+rag:useCasePreconditions a rdf:Property ;
+  rdfs:domain rag:UseCaseDocument ;
+  rdfs:range xsd:string .
