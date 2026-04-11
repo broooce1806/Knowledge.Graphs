@@ -4,7 +4,10 @@ into RDF N-Quads using rdflib.
 """
 
 import re
+import logging
 from rdflib import Graph, ConjunctiveGraph, Namespace, RDF, OWL, XSD, URIRef, Literal
+
+logger = logging.getLogger(__name__)
 
 # ─── Namespaces (must match ontology_builder.py) ─────────────────────────────
 NEO4JCS = Namespace("http://example.org/neo4j/casestudy#")
@@ -68,12 +71,15 @@ def build_nquads(
     entity_uris: dict[str, URIRef] = {}
 
     for ent in entities:
-        eid = ent["id"]
+        ref = ent["reference"]
         etype = ent["type"]
         props = ent.get("properties", {})
 
-        uri = RESOURCE[_slugify(eid)]
-        entity_uris[eid] = uri
+        # Use double underscore __ as a robust delimiter between type and ref
+        # This ensures IDs look like: Company__cisco-systems
+        iri_id = f"{_slugify(etype)}__{_slugify(ref)}"
+        uri = RESOURCE[iri_id]
+        entity_uris[ref] = uri
 
         # rdf:type
         g.add((uri, RDF.type, NEO4JCS[etype]))
@@ -86,13 +92,31 @@ def build_nquads(
             g.add((uri, NEO4JCS[pname], Literal(pvalue, datatype=xsd_type)))
 
     # ── Build relationship edges ─────────────────────────────────────────────
+    rel_stored = 0
     for rel in relationships:
         src_uri = entity_uris.get(rel["source"])
         tgt_uri = entity_uris.get(rel["target"])
         if src_uri is None or tgt_uri is None:
-            continue  # skip dangling references
+            logger.warning(
+                "Relationship skip: missing source or target (%s -> %s)",
+                rel["source"], rel["target"]
+            )
+            continue
         predicate = NEO4JCS[rel["relationship"]]
         g.add((src_uri, predicate, tgt_uri))
+        rel_stored += 1
+
+    # Validation: Compare input relationship count with successfully stored triples
+    if rel_stored < len(relationships):
+        logger.error(
+            "Relationship mismatch in %s: found %d, stored %d. Check for broken source/target labels.",
+            doc_title, len(relationships), rel_stored
+        )
+    else:
+        logger.info(
+            "Relationship validation passed for %s: all %d links verified.",
+            doc_title, rel_stored
+        )
 
     # ── Serialize to N-Quads ─────────────────────────────────────────────────
     nquads = cg.serialize(format="nquads")

@@ -23,8 +23,16 @@ Your task:
 
 RULES:
 - Only use classes, relationships, and data properties defined in the schema.
-- Each entity must have a unique "id" (a short slug, e.g. "company-airbus") and a "type" matching an ontology class.
-- Each relationship must reference source and target entity ids using the exact relationship name from the schema.
+- Each entity must have a unique "reference" (a short descriptive label based on the entity's name).
+- **CRITICAL**: The reference label must be the entity's name ONLY. Do NOT append the entity type to the reference.
+- **NEGATIVE EXAMPLES (DO NOT DO THIS)**: 
+    - "reference": "boston-scientific-company" (WRONG: contains type suffix)
+    - "reference": "neo4j-technology" (WRONG: contains type suffix)
+- **POSITIVE EXAMPLES (DO THIS)**:
+    - "reference": "boston-scientific"
+    - "reference": "neo4j"
+- For the "CaseStudy" entity, use a slugified version of the provided DOCUMENT TITLE as the reference.
+- Use the "reference" field for internal linking in the relationships list.
 - If a value is not explicitly stated, do NOT fabricate it — omit it.
 - Return ONLY valid JSON, no markdown fences, no explanation.
 
@@ -32,7 +40,7 @@ OUTPUT FORMAT:
 {
   "entities": [
     {
-      "id": "string — unique slug",
+      "reference": "string — unique label for linking",
       "type": "string — ontology class name",
       "properties": {
         "propertyName": "value",
@@ -42,9 +50,9 @@ OUTPUT FORMAT:
   ],
   "relationships": [
     {
-      "source": "entity id",
+      "source": "entity reference",
       "relationship": "ontology object property name",
-      "target": "entity id"
+      "target": "entity reference"
     }
   ]
 }

@@ -70,11 +70,13 @@ Three complementary W3C standards form the semantic backbone:
 
 ## ETL Best Practices
 
-- **Idempotency** — `clear_before_load: true` prevents duplicate triples on re-runs
-- **Provenance** — Dublin Core Terms metadata (`dct:modified`, `dct:title`, `dct:source`, `dct:creator`) on every named graph
-- **Named Graph Versioning** — Self-documenting IRIs: `http://example.org/neo4j/casestudy/graph/prod/{filename}`
-- **Error Handling** — Typed HTTP status codes (503 GraphDB offline, 504 timeout, 502 connection error) with dead letter logging
-- **SHACL Validation Gate** — Blocks LLM hallucinations from reaching production
+- **Idempotency** — `clear_before_load: true` prevents duplicate triples on re-runs.
+- **Deterministic Identity** — Entities are uniquely identified using a `Type__Name` slugified pattern (e.g., `company__cisco-systems`). This ensures stable IRIs across multiple documents and prevents "slug hallucinations" by the LLM.
+- **Relationship Integrity Validation** — The N-Quad builder verifies that the number of extracted relationships matches the triples successfully added to the graph, logging errors for any missing source/target nodes.
+- **Reference Grounding** — The `CaseStudy` entity is grounded in the document title, preventing cross-document node collisions.
+- **Provenance** — Dublin Core Terms metadata (`dct:modified`, `dct:title`, `dct:source`, `dct:creator`) on every named graph.
+- **Error Handling** — Typed HTTP status codes (503 GraphDB offline, 504 timeout, 502 connection error) with dead letter logging.
+- **SHACL Validation Gate** — Blocks LLM hallucinations from reaching production.
 
 ## Quick Start
 
@@ -125,6 +127,13 @@ docker compose up -d --build
 | POST | `/oracle/build-nquads` | Convert Oracle entities to N-Quads |
 | POST | `/embed` | Chunk text and store in ChromaDB |
 | POST | `/validate-and-promote` | SHACL validate staging → promote to prod |
+
+### Evaluation & Quality
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/eval/dashboard` | View visual RAG quality dashboard |
+| POST | `/eval/materialize-kg-embeddings` | Update ChromaDB with natural language triples |
+| POST | `/eval/benchmark` | Run full automated triple quality benchmark |
 
 ### Monitoring
 | Method | Endpoint | Description |

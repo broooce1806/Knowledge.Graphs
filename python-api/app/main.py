@@ -466,3 +466,173 @@ def verify_skos():
         return sparql_query(query)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# ─── Triple Quality Evaluation Endpoints ─────────────────────────────────────
+
+from fastapi.responses import HTMLResponse
+from .kg_embedding_rag import materialize_kg_embeddings
+from .rag_evaluator import evaluate_single, run_benchmark
+from .dashboard import get_dashboard_html
+
+@app.get("/eval/dashboard", response_class=HTMLResponse)
+def eval_dashboard():
+    """Returns the visual HTML dashboard for evaluating RAG triple extraction quality."""
+    return get_dashboard_html()
+
+@app.post("/eval/materialize-kg-embeddings")
+def eval_materialize(force: bool = False):
+    try:
+        count = materialize_kg_embeddings(force=force)
+        return {"status": "success", "embedded_count": count}
+    except Exception as e:
+        logger.exception("Materialization failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+class EvalRequest(BaseModel):
+    question: str
+    model: str = "gpt-4o"
+
+@app.post("/eval/compare")
+def eval_compare(req: EvalRequest):
+    try:
+        return evaluate_single(req.question, req.model)
+    except Exception as e:
+        logger.exception("Evaluation comparison failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/eval/benchmark")
+def eval_benchmark(model: str = "gpt-4o"):
+    try:
+        return run_benchmark(model)
+    except Exception as e:
+        logger.exception("Benchmark failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ─── ADD THESE TO YOUR EXISTING main.py ──────────────────────────────────────
+#
+# Place these Pydantic models with your other model definitions,
+# and the endpoints with your other endpoint definitions.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Pydantic models (add near your other BaseModel classes) ──────────────────
+
+class TripleAuditRequest(BaseModel):
+    doc_title: str = Field(
+        ...,
+        description="Document filename as used in the graph IRI, e.g. 'boston-scientific.pdf'",
+    )
+    source_text: str = Field(
+        ...,
+        description="Full extracted PDF text for this document",
+    )
+    model: str = Field("gpt-4o", description="OpenAI model to use as judge")
+    max_triples: int = Field(
+        50,
+        description="Maximum number of triples to verify. Increase for full coverage.",
+    )
+
+
+class BenchmarkRequest(BaseModel):
+    model: str = Field("gpt-4o", description="OpenAI model to use for evaluation")
+
+
+class MaterializeRequest(BaseModel):
+    force: bool = Field(
+        True,
+        description="If True, always rebuild the KG embeddings collection from scratch.",
+    )
+
+
+# ── Endpoints (add in the Evaluation section of main.py) ────────────────────
+
+@app.post("/eval/triple-audit")
+def triple_audit_endpoint(req: TripleAuditRequest):
+    """
+    Directly verify whether extracted triples faithfully represent
+    the source document text.
+
+    This measures triple quality independent of retrieval — it answers
+    whether GPT-4o preserved meaning during extraction or hallucinated
+    content that was never in the source PDF.
+
+    Returns per-triple verdicts, hallucination rate, and average
+    faithfulness score per predicate type.
+    """
+    try:
+        from .rag_evaluator import run_triple_audit
+        return run_triple_audit(
+            doc_title=req.doc_title,
+            source_text=req.source_text,
+            model=req.model,
+            max_triples=req.max_triples,
+        )
+    except Exception as e:
+        logger.exception("Triple audit failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/eval/benchmark")
+def benchmark_endpoint(req: BenchmarkRequest):
+    """
+    Run the full RAG benchmark across all configured questions.
+
+    Compares Vector RAG (ground-truth baseline), Graph RAG (SPARQL triples),
+    and KG Embedding RAG. Returns aggregate scores and per-question details
+    with analysis notes explaining false baseline cases and hallucinations.
+
+    Auto-triggers KG embedding materialisation if the collection is empty.
+    """
+    try:
+        from .rag_evaluator import run_benchmark
+        return run_benchmark(model=req.model)
+    except Exception as e:
+        logger.exception("Benchmark failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/eval/materialize-kg-embeddings")
+def materialize_endpoint(req: MaterializeRequest):
+    """
+    Convert all production graph triples to natural language sentences
+    and store embeddings in ChromaDB for KG Embedding RAG retrieval.
+
+    Use force=True to always rebuild (picks up template changes).
+    Use force=False to skip if collection already has the expected count.
+    """
+    try:
+        from .kg_embedding_rag import materialize_kg_embeddings
+        count = materialize_kg_embeddings(force=req.force)
+        return {
+            "status": "ok",
+            "sentences_embedded": count,
+            "collection": "kg_triples",
+            "force": req.force,
+        }
+    except Exception as e:
+        logger.exception("KG embedding materialisation failed")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/eval/kg-collection-status")
+def kg_collection_status():
+    """
+    Check whether the KG triples ChromaDB collection is populated.
+    Use this to verify materialisation completed successfully before
+    running the benchmark.
+    """
+    try:
+        from .vector_store import get_chroma_client
+        client = get_chroma_client()
+        try:
+            col = client.get_collection("kg_triples")
+            count = col.count()
+            sample = col.get(limit=3)
+            return {
+                "status": "populated" if count > 0 else "empty",
+                "count": count,
+                "sample_sentences": sample.get("documents", []),
+            }
+        except Exception:
+            return {"status": "missing", "count": 0, "sample_sentences": []}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
